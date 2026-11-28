@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Item_data" format=3 uid="uid://b1gkjgwmduofj"]
+
+[ext_resource type="Texture2D" uid="uid://ckxg60up4e6d" path="res://art/umbrella.png" id="1_dm45r"]
+[ext_resource type="Script" uid="uid://glpi2dtj1ed7" path="res://item_data.gd" id="1_qx4pu"]
+
+[resource]
+script = ExtResource("1_qx4pu")
+name = "Umbrella"
+art = true
+pic = ExtResource("1_dm45r")
+metadata/_custom_type_script = "uid://glpi2dtj1ed7"

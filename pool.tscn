@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://duy74vsyqqndt"]
+
+[ext_resource type="Script" uid="uid://c0lntnpx7hjrt" path="res://pool.gd" id="1_03hax"]
+[ext_resource type="Texture2D" uid="uid://ch2s0td603ug4" path="res://art/pool.png" id="1_w78qj"]
+[ext_resource type="FontFile" uid="uid://cbfa3xyghydxv" path="res://art/AminahsSchoolbookSansSerif-Bold.ttf" id="3_q638n"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_w78qj"]
+radius = 31.0
+height = 184.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_4kxuq"]
+font = ExtResource("3_q638n")
+font_size = 80
+outline_size = 16
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_bslhr"]
+resource_name = "blink"
+length = 0.125
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_76ob0"]
+_data = {
+&"blink": SubResource("Animation_bslhr")
+}
+
+[node name="Pool" type="Area2D" unique_id=2075891433]
+position = Vector2(-3, -19)
+scale = Vector2(1.2, 1.2)
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_03hax")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=620311704]
+position = Vector2(-1.1666617, -13.333332)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_w78qj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=415035270]
+position = Vector2(5.8333383, 35.666668)
+rotation = 1.5707964
+scale = Vector2(0.8, 0.8)
+shape = SubResource("CapsuleShape2D_w78qj")
+
+[node name="Label" type="Label" parent="." unique_id=1940714175]
+modulate = Color(1, 1, 1, 0)
+offset_left = -84.166664
+offset_top = -46.333332
+offset_right = 357.83334
+offset_bottom = 33.666668
+scale = Vector2(0.4, 0.4)
+text = "Вымыть"
+label_settings = SubResource("LabelSettings_4kxuq")
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=68184922]
+libraries/ = SubResource("AnimationLibrary_76ob0")
+
+[node name="Timer" type="Timer" parent="." unique_id=1376926334]
+wait_time = 3.6
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

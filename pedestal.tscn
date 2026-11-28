@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://crfovd57bqroi"]
+
+[ext_resource type="Script" uid="uid://c2s1xfdh1u34c" path="res://pedestal.gd" id="1_4jwe4"]
+[ext_resource type="Texture2D" uid="uid://csx2fa44vif3g" path="res://art/pedestal.png" id="1_bs3ok"]
+[ext_resource type="FontFile" uid="uid://cbfa3xyghydxv" path="res://art/AminahsSchoolbookSansSerif-Bold.ttf" id="3_uydqf"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_4kxuq"]
+font = ExtResource("3_uydqf")
+font_size = 80
+outline_size = 16
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_5gvvo"]
+resource_name = "blink"
+length = 0.125
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_brbf0"]
+_data = {
+&"blink": SubResource("Animation_5gvvo")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_62yky"]
+size = Vector2(142, 73)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
+size = Vector2(139.5, 70.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mm1bc"]
+size = Vector2(140, 140)
+
+[node name="Pedestal" type="Area2D" unique_id=633320185]
+z_index = -1
+z_as_relative = false
+scale = Vector2(1.1, 1.1)
+script = ExtResource("1_4jwe4")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1797180266]
+texture = ExtResource("1_bs3ok")
+
+[node name="Sprite2" type="Sprite2D" parent="." unique_id=1582615439]
+position = Vector2(0, -47.285)
+scale = Vector2(0.4, 0.4)
+
+[node name="Label" type="Label" parent="." unique_id=1335693139]
+modulate = Color(1, 1, 1, 0)
+z_index = 100
+y_sort_enabled = true
+offset_left = -88.505
+offset_top = -109.21
+offset_right = 353.495
+offset_bottom = -29.21
+scale = Vector2(0.4, 0.4)
+text = "Подойти"
+label_settings = SubResource("LabelSettings_4kxuq")
+horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1357126218]
+libraries/ = SubResource("AnimationLibrary_brbf0")
+
+[node name="Area" type="Area2D" parent="." unique_id=606696564]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area" unique_id=222796017]
+position = Vector2(0, 34.5)
+shape = SubResource("RectangleShape2D_62yky")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1471108656]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=300735394]
+position = Vector2(0, 34)
+shape = SubResource("RectangleShape2D_4kxuq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1259972203]
+shape = SubResource("RectangleShape2D_mm1bc")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="body_entered" from="Area" to="." method="_on_area_body_entered"]
+[connection signal="body_exited" from="Area" to="." method="_on_area_body_exited"]

@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://rurbvu5vmu88"]
+
+[ext_resource type="Script" uid="uid://wk7wff1p62q7" path="res://item.gd" id="1_tnite"]
+[ext_resource type="Texture2D" uid="uid://d0o2q02kh6lty" path="res://art/apple_bronze.png" id="2_ys7tt"]
+[ext_resource type="FontFile" uid="uid://cbfa3xyghydxv" path="res://art/AminahsSchoolbookSansSerif-Bold.ttf" id="3_kg5e7"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ttk8k"]
+font = ExtResource("3_kg5e7")
+font_size = 80
+outline_size = 16
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_ttk8k"]
+resource_name = "1"
+length = 0.125
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_7u88n"]
+length = 0.001
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ys7tt"]
+_data = {
+&"1": SubResource("Animation_ttk8k"),
+&"RESET": SubResource("Animation_7u88n")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_e1q1g"]
+radius = 32.499996
+
+[node name="Item" type="Area2D" unique_id=2070943032]
+z_index = -1
+z_as_relative = false
+y_sort_enabled = true
+scale = Vector2(0.5, 0.5)
+collision_layer = 3
+script = ExtResource("1_tnite")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1247832052]
+y_sort_enabled = true
+texture = ExtResource("2_ys7tt")
+
+[node name="Label" type="Label" parent="." unique_id=1445801380]
+modulate = Color(1, 1, 1, 0)
+z_index = 100
+y_sort_enabled = true
+offset_left = -217.5
+offset_top = -117.5
+offset_right = 217.49997
+offset_bottom = -37.5
+pivot_offset_ratio = Vector2(0.5, 0.5)
+text = "Взять"
+label_settings = SubResource("LabelSettings_ttk8k")
+horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=726924275]
+libraries/ = SubResource("AnimationLibrary_ys7tt")
+
+[node name="Timer" type="Timer" parent="." unique_id=555540522]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1337797461]
+shape = SubResource("CircleShape2D_e1q1g")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

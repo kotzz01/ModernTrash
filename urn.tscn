@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://c2dy2t0rnj2cd"]
+
+[ext_resource type="Texture2D" uid="uid://cok2by6emk36c" path="res://art/urn.png" id="1_enpb3"]
+[ext_resource type="Script" uid="uid://yenmx7yg8jp5" path="res://urn.gd" id="1_r7e43"]
+[ext_resource type="FontFile" uid="uid://cbfa3xyghydxv" path="res://art/AminahsSchoolbookSansSerif-Bold.ttf" id="3_rhyc7"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_4kxuq"]
+font = ExtResource("3_rhyc7")
+font_size = 80
+outline_size = 16
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_2xt07"]
+resource_name = "blink"
+length = 0.125
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_iptah"]
+_data = {
+&"blink": SubResource("Animation_2xt07")
+}
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_r7e43"]
+points = PackedVector2Array(-24, 53, 24, 53, 45, -50, 0, -56, -45, -50)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_4kxuq"]
+points = PackedVector2Array(-23, 52, 23, 52, 44, -50, 0, -56, -44, -50)
+
+[node name="Urn" type="Area2D" unique_id=666066097]
+z_index = -1
+z_as_relative = false
+script = ExtResource("1_r7e43")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=2035733542]
+texture = ExtResource("1_enpb3")
+
+[node name="Label" type="Label" parent="." unique_id=387953714]
+modulate = Color(1, 1, 1, 0)
+offset_left = -89.0
+offset_top = -102.0
+offset_right = 353.0
+offset_bottom = -22.0
+scale = Vector2(0.4, 0.4)
+text = "Подойти"
+label_settings = SubResource("LabelSettings_4kxuq")
+horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=960974686]
+libraries/ = SubResource("AnimationLibrary_iptah")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=340291102]
+shape = SubResource("ConvexPolygonShape2D_r7e43")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=200678591]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=34266184]
+shape = SubResource("ConvexPolygonShape2D_4kxuq")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

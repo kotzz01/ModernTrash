@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item_data" format=3 uid="uid://dmxojuoltjsny"]
+
+[ext_resource type="Script" uid="uid://glpi2dtj1ed7" path="res://item_data.gd" id="1_gsqk6"]
+[ext_resource type="Texture2D" uid="uid://c2ex6ux0dmerd" path="res://art/Cheeps.png" id="1_xg7hh"]
+
+[resource]
+script = ExtResource("1_gsqk6")
+name = "Cheeps"
+pic = ExtResource("1_xg7hh")
+reek = true
+dirt = true
+metadata/_custom_type_script = "uid://glpi2dtj1ed7"

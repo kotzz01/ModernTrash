@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Item_data" format=3 uid="uid://dfw28nyqk6gio"]
+
+[ext_resource type="Texture2D" uid="uid://k8tbcclxw8fw" path="res://art/banana_sticker.png" id="1_wipcf"]
+[ext_resource type="Script" uid="uid://glpi2dtj1ed7" path="res://item_data.gd" id="1_xsry2"]
+
+[resource]
+script = ExtResource("1_xsry2")
+name = "Banana_sticker"
+art = true
+pic = ExtResource("1_wipcf")
+metadata/_custom_type_script = "uid://glpi2dtj1ed7"

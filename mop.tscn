@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://djx8eay8qom6e"]
+
+[ext_resource type="Script" uid="uid://6mtgcpv4ll7g" path="res://mop.gd" id="1_10vm6"]
+[ext_resource type="FontFile" uid="uid://cbfa3xyghydxv" path="res://art/AminahsSchoolbookSansSerif-Bold.ttf" id="2_0ie8p"]
+[ext_resource type="Texture2D" uid="uid://itxvde7k3ttv" path="res://art/Bucket.png" id="2_fu0ay"]
+[ext_resource type="Texture2D" uid="uid://dbfur0nve4tcb" path="res://art/Shvabra.png" id="3_g23fl"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_m1vr3"]
+font = ExtResource("2_0ie8p")
+font_size = 80
+outline_size = 16
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_10vm6"]
+resource_name = "blink"
+length = 0.125
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0ie8p"]
+_data = {
+&"blink": SubResource("Animation_10vm6")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jj4fl"]
+size = Vector2(125, 121)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e1q1g"]
+size = Vector2(119, 115)
+
+[node name="Mop" type="Area2D" unique_id=66653030]
+script = ExtResource("1_10vm6")
+
+[node name="Bucket" type="Sprite2D" parent="." unique_id=1322442627]
+position = Vector2(-72, -161)
+texture = ExtResource("2_fu0ay")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1863381726]
+position = Vector2(40, -41)
+rotation = 4.9584804
+texture = ExtResource("3_g23fl")
+
+[node name="Label" type="Label" parent="." unique_id=59075241]
+modulate = Color(1, 1, 1, 0)
+offset_left = -176.0
+offset_top = -280.0
+offset_right = 266.0
+offset_bottom = -200.0
+scale = Vector2(0.8, 0.8)
+text = "Взять"
+label_settings = SubResource("LabelSettings_m1vr3")
+horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1880583871]
+libraries/ = SubResource("AnimationLibrary_0ie8p")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1503517000]
+position = Vector2(7.5, -4.5)
+shape = SubResource("RectangleShape2D_jj4fl")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1589967638]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1194204517]
+position = Vector2(7.5, -4.5)
+shape = SubResource("RectangleShape2D_e1q1g")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item_data" format=3 uid="uid://cokya7rtll3bq"]
+
+[ext_resource type="Script" uid="uid://glpi2dtj1ed7" path="res://item_data.gd" id="1_2qd3y"]
+[ext_resource type="Texture2D" uid="uid://b2nf417bdvthy" path="res://art/Bottle.png" id="1_nts51"]
+
+[resource]
+script = ExtResource("1_2qd3y")
+name = "Bottle"
+pic = ExtResource("1_nts51")
+dirt = true
+pool = true
+pool_col = Color(0.5921569, 1, 1, 1)
+metadata/_custom_type_script = "uid://glpi2dtj1ed7"

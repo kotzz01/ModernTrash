@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item_data" format=3 uid="uid://c5yyc28afopb8"]
+
+[ext_resource type="Script" uid="uid://glpi2dtj1ed7" path="res://item_data.gd" id="1_2qttk"]
+[ext_resource type="Texture2D" uid="uid://d0o2q02kh6lty" path="res://art/apple_bronze.png" id="1_oj6df"]
+
+[resource]
+script = ExtResource("1_2qttk")
+name = "Apple_bronze"
+art = true
+pic = ExtResource("1_oj6df")
+shine = true
+metadata/_custom_type_script = "uid://glpi2dtj1ed7"
